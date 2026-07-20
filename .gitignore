@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+.next/
+*.egg-info/
+dist/
+build/
+.venv/
+backend/data/democracy.db

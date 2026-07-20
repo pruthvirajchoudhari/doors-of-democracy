@@ -1,0 +1,64 @@
+/*
+ * Global Styles - Tailwind base + custom component classes.
+ *
+ * Design system:
+ * - Colors: defined in tailwind.config.ts (civic-local=green, civic-state=blue, civic-national=purple)
+ * - Fonts: Inter (body text) + JetBrains Mono (data, labels, code)
+ * - Theme: Dark background (#0a0a0a), high contrast, no decorative elements
+ *
+ * Custom component classes (defined in @layer components):
+ * - .progress-bar / .progress-bar-fill: Fund utilization bars on tier cards
+ * - .tier-card / .tier-card-active / .tier-card-dimmed: The 3 governance tier panels
+ * - .issue-tag / .issue-tag-active: Clickable civic issue buttons in the Issue Router
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts: Inter for readability, JetBrains Mono for data density */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  /* Fund utilization progress bar - shows how much of allocated budget is spent */
+  .progress-bar {
+    @apply h-2 rounded-full bg-civic-dim overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Governance tier card - one per tier (local/state/national) */
+  .tier-card {
+    @apply border border-gray-800 rounded-lg p-6 transition-all duration-300;
+  }
+
+  /* Applied when an issue tag is clicked and THIS card is the responsible tier */
+  .tier-card-active {
+    @apply border-opacity-100 shadow-lg scale-[1.02];
+  }
+
+  /* Applied to cards that are NOT responsible for the selected issue */
+  .tier-card-dimmed {
+    @apply opacity-30 scale-95 border-gray-900;
+  }
+
+  /* Clickable issue tags in the Issue Router section */
+  .issue-tag {
+    @apply px-3 py-1.5 rounded-full text-xs font-mono cursor-pointer
+           border border-gray-700 transition-all duration-200
+           hover:border-civic-accent hover:text-civic-accent;
+  }
+
+  /* Active state: selected issue tag gets highlighted */
+  .issue-tag-active {
+    @apply border-civic-accent text-civic-black bg-civic-accent font-semibold;
+  }
+}
